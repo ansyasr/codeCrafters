@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Computer Science tracks and learning roadmaps."> 
+  <!-- العنوان   -->
+  <title>Computer Science Tracks</title>
+  <!-- css -->
+  <link rel="stylesheet" href="style .css">
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <!--  logo  -->
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;/&gt;</span> Computer Science Tracks
+      </a>
+
+      <!-- mobile menu  button -->
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        &#9776;
+      </button>
+
+      <!-- Navigation links -->
+      <nav id="main-nav" class="main-nav">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#tracks" class="nav-link">Tracks</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#roadmaps" class="nav-link">Roadmaps</a></li>
+          <li><a href="#why-choose-us" class="nav-link">Why Choose Us</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!--  hero section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Explore Your Future in Computer Science</h1>
+          <p class="hero-description">
+            Discover the major fields  understand what professionals actually build every day, and
+            follow a clear, step-by-step learning of modern technology,path tailored for beginners.
+          </p>
+          <div class="hero-buttons">
+            <a href="#tracks" class="btn btn-primary">Explore Tracks</a>
+            <a href="#roadmaps" class="btn btn-secondary">View Roadmaps</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="anImage.png"
+            alt="anImage showing a beginner exploring 18 computer science tracks: Web, AI, Security, and Systems."
+            class="hero-image"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- intro  -->
+    <section class="intro-section">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-card">
+            <h2>What is Computer Science?</h2>
+            <p>
+              Computer Science is the study of how computers work, how software is designed, and how data is processed
+              to solve real-world problems. It combines logical thinking, programming, and system design to power
+              websites, mobile apps, medical devices, games, and global networks.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h2>Why Choosing a Specialization Matters</h2>
+            <p>
+              Technology is too broad for anyone to master everything at once. Picking a specific track helps you focus
+              on the right programming languages and tools, avoid feeling overwhelmed, and build real projects step by
+              step.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- tracks section -->
+    <section id="tracks" class="tracks-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Computer Science Specializations</h2>
+          <p>Browse 18 core and specialized technology fields. Click any track to inspect details or jump straight to
+            its learning roadmap.</p>
+        </div>
+
+        <!-- Search Box for Filtering Tracks -->
+        <div class="search-container">
+          <label for="track-search" class="sr-only">Search tracks by name, description, skills, tools, or roadmap topics</label>
+          <input type="search" id="track-search" class="search-input"
+            placeholder="Find your specialization"
+            autocomplete="off" aria-describedby="search-help results-count">
+            <!-- clear search button -->
+          <button id="clear-search-btn" class="btn btn-small" type="button">Clear</button>
+        </div>
+        <div class="search-meta">
+          <p id="search-help">Search across track names, descriptions, skills, tools, and roadmap content.</p>
+          <p id="results-count" aria-live="polite">Showing all 18 tracks</p>
+        </div>
+
+        <!-- Core Tracks -->
+        <div id="core-tracks-wrapper">
+          <h3 class="category-title">Core Tracks</h3>
+          <div id="core-tracks-grid" class="tracks-grid">            
+          </div>
+        </div>
+
+        <!-- Advanced Tracks -->
+        <div id="advanced-tracks-wrapper">
+          <h3 class="category-title">Advanced and Specialized Tracks</h3>
+          <div id="advanced-tracks-grid" class="tracks-grid">            
+          </div>
+        </div>
+
+        <!-- Message shown when search finds no matching tracks -->
+        <p id="no-results-message" class="no-results hidden">
+          No tracks matched your search. Try a different keyword or click Clear.
+        </p>
+      </div>
+    </section>
+
+    <!-- track details -->
+    <section id="track-details-section" class="details-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Track Details Explorer</h2>
+          <p>Select any track card above to read an in-depth beginner overview.</p>
+        </div>
+
+        <div id="track-details-box" class="details-card">
+          <div class="details-top-bar">
+            <div>
+              <span id="detail-category-badge" class="badge">Core Track</span>
+              <h3 id="detail-title">Front-End Development</h3>
+            </div>
+            <button id="detail-roadmap-btn" class="btn btn-primary">Open Learning Roadmap &darr;</button>
+          </div>
+
+          <p id="detail-beginner-note" class="beginner-callout"></p>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <h4>What is this track?</h4>
+              <p id="detail-what-is"></p>
+            </div>
+            <div class="detail-item">
+              <h4>What does a person in this field do?</h4>
+              <p id="detail-daily-work"></p>
+            </div>
+            <div class="detail-item">
+              <h4>Where is this field used?</h4>
+              <p id="detail-where-used"></p>
+            </div>
+            <div class="detail-item">
+              <h4>Required Technical Skills</h4>
+              <ul id="detail-skills-list" class="styled-list"></ul>
+            </div>
+          </div>
+
+          <div class="tools-box">
+            <h4>Recommended Tools and Technologies</h4>
+            <div id="detail-tools-list" class="tags-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- roadmaps section -->
+    <section id="roadmaps" class="roadmaps-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Step-by-Step Learning Roadmaps</h2>
+          <p>Select a specialization below to view a structured learning path from absolute beginner to practical
+            project building.</p>
+        </div>
+
+        <!-- Track Selector Controls -->
+        <div class="roadmap-controls">
+          <label for="roadmap-select" class="select-label">Choose a Track:</label>
+          <select id="roadmap-select" class="roadmap-select">
+          </select>
+        </div>
+
+        <!-- Quick Track Pills for Easy Switching -->
+        <div id="roadmap-pills" class="roadmap-pills"> </div>
+
+        <!-- Roadmap Display Card -->
+        <div class="roadmap-display-card">
+          <div class="roadmap-header">
+            <h3 id="roadmap-track-title">Front-End Development Roadmap</h3>
+            <p id="roadmap-track-subtitle">Follow these ordered stages from foundational concepts to practical projects.
+            </p>
+          </div>
+          
+          <ol id="roadmap-stages-list" class="roadmap-steps"> 
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- skills -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Essential Computer Science Skills</h2>
+          <p>Before diving deep into any specialization, every Computer Science student benefits from building these ten
+            foundational skills.</p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid">
+          <!-- Skill cards will be inserted here by JavaScript -->
+        </div>
+      </div>
+    </section>
+    <!-- 9. MARKETING / WHY CHOOSE US SECTION -->
+    <section id="why-choose-us" class="why-choose-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Computer Science Tracks?</h2>
+          <p>Choosing a technology path can feel confusing. We turn scattered information into a clear starting point, so you can spend less time guessing and more time learning.</p>
+        </div>
+        <div class="why-choose-grid">
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#10003;</span>
+            <h3>Clarity from Day One</h3>
+            <p>Explore what each specialization means, what professionals do, and where each field is used — all in one place.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#8594;</span>
+            <h3>Step-by-Step Roadmaps</h3>
+            <p>Follow organized learning stages that take you from the fundamentals to practical projects, without random topic-hopping.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#128218;</span>
+            <h3>Beginner-Friendly Guidance</h3>
+            <p>Understand the essential skills and common tools for every track, with clear explanations designed for students starting out.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#9733;</span>
+            <h3>Make a More Confident Choice</h3>
+            <p>Discover different areas of technology and identify the paths that match your interests before investing your time.</p>
+          </article>
+        </div>
+        <div class="why-choose-cta">
+          <div>
+            <h3>Your next step starts here.</h3>
+            <p>Explore the tracks, find a field that excites you, and start building your skills today.</p>
+          </div>
+          <a href="#tracks" class="btn btn-primary">Find Your Starting Point</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ABOUT SECTION -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-card">
+          <h2>About Computer Science Tracks</h2>
+          <p>
+            <strong>Computer Science Tracks</strong> was created to give new students a clear, jargon-free map of the
+            software and technology world. Many beginners quit early because they try to learn random tools without
+            understanding how different careers fit together.
+          </p>
+          <p>
+            Our goal is to help you explore different specializations, understand the skills and tools each one requires,
+            and follow a logical sequence of topics when starting from zero.
+          </p>
+          <div class="disclaimer-box">
+            <strong>Educational Disclaimer:</strong> The learning roadmaps on this website are suggested beginner paths
+            designed for structured self-study. Technology evolves continuously, and exact learning steps may vary
+            depending on your university curriculum, personal interests, and local job market goals. Completing an
+            introductory roadmap builds a strong practical foundation, which you can expand through continuous practice
+            and real-world experience.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>&lt;/&gt; Computer Science Tracks</h3>
+        <p>A beginner-friendly guide to understanding Computer Science specializations, foundational skills, and
+          structured learning paths.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#tracks">Tracks</a></li>
+          <li><a href="#skills">Core Skills</a></li>
+          <li><a href="#roadmaps">Learning Roadmaps</a></li>
+          <li><a href="#why-choose-us">Why Choose Us</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p> &copy; 2026 Computer Science Tracks. Built for students and beginners exploring technology.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+  </html>
