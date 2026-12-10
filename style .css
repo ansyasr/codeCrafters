@@ -1,6 +1,4 @@
-/* =========================================
-   1. CSS VARIABLES & RESET
-   ========================================= */
+/* variables and reset */
 :root {
   --navy-dark: #0B1F3A;
   --blue-secondary: #123B63;
@@ -10,7 +8,7 @@
   --bg-light: #F4F8FC;
   --border-color: #D6E2F0;
   --text-dark: #0B1F3A;
-  --text-gray: #4A5568;
+  --text-gray: #000000;
   --text-light: #E2E8F0;
   --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06);
   --shadow-md: 0 6px 18px rgba(11, 31, 58, 0.1);
@@ -35,7 +33,7 @@ body {
 }
 
 .container {
-  width: 90%;
+  width: 88%;
   max-width: 1140px;
   margin: 0 auto;
 }
@@ -52,9 +50,7 @@ body {
   display: none;
 }
 
-/* =====================================
-   2. BUTTONS & REUSABLE ELEMENTS
-   ========================================= */
+/* btn and reusable */
 .btn {
   display: inline-block;
   padding: 12px 22px;
@@ -124,23 +120,21 @@ body {
   font-size: 1.05rem;
 }
 
-/* =========================================
-   3. HEADER & NAVIGATION
-   ========================================= */
+/* header and navigation */
 .site-header {
   background-color: var(--navy-dark);
   color: var(--bg-white);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--blue-secondary);
+  border-bottom: 2px solid var(--blue-secondary);
 }
 
 .nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 68px;
+  min-height: 70px;
 }
 
 .logo {
@@ -186,9 +180,7 @@ body {
   cursor: pointer;
 }
 
-/* =========================================
-   4. HERO SECTION
-   ========================================= */
+/* hero section */
 .hero-section {
   background-color: var(--navy-dark);
   color: var(--bg-white);
@@ -221,7 +213,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* Hero image */
+/* image */
 .hero-visual {
   width: 100%;
 }
@@ -230,14 +222,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--blue-secondary);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
 }
 
-/* =========================================
-   5. INTRODUCTION SECTION
-   ========================================= */
+/* intro */
 .intro-section {
   background-color: var(--bg-light);
   padding: 56px 0;
@@ -268,9 +255,7 @@ body {
   color: var(--text-gray);
 }
 
-/* =========================================
-   6. COMPUTER SCIENCE TRACKS SECTION
-   ========================================= */
+/* COMPUTER SCIENCE TRACKS SECTION */
 .tracks-section {
   padding: 64px 0;
   background-color: var(--bg-white);
@@ -944,16 +929,9 @@ body {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 520px) { 
   .why-choose-grid {
     grid-template-columns: 1fr;
-  }
 
-  .search-container {
-    flex-direction: column;
-  }
-
-  .search-container .btn {
-    width: 100%;
   }
 }
