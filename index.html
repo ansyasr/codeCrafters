@@ -134,6 +134,60 @@
       </div>
     </section>
 
+    <!-- Track recommendation quiz (new version)-->
+    <section id="track-quiz" class="quiz-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Find Your Computer Science Track</h2>
+          <p>Answer four quick questions about what you enjoy and what you want to build. We’ll suggest tracks to explore.</p>
+        </div>
+
+        <form id="track-quiz-form" class="quiz-card">
+          <div class="quiz-questions">
+            <fieldset class="quiz-question">
+              <legend>1. What kind of challenge sounds most interesting?</legend>
+              <label class="quiz-option"><input type="radio" name="interest" value="visual" required> Creating polished, interactive experiences</label>
+              <label class="quiz-option"><input type="radio" name="interest" value="logic"> Solving logical problems and building reliable systems</label>
+              <label class="quiz-option"><input type="radio" name="interest" value="data"> Finding patterns in data and teaching computers to learn</label>
+              <label class="quiz-option"><input type="radio" name="interest" value="physical"> Connecting software to devices and the physical world</label>
+            </fieldset>
+
+            <fieldset class="quiz-question">
+              <legend>2. Which activity would you choose for a project?</legend>
+              <label class="quiz-option"><input type="radio" name="activity" value="web" required> Build a website or an app for people to use</label>
+              <label class="quiz-option"><input type="radio" name="activity" value="secure"> Protect information or investigate how systems work</label>
+              <label class="quiz-option"><input type="radio" name="activity" value="analyze"> Explore a dataset and explain what it reveals</label>
+              <label class="quiz-option"><input type="radio" name="activity" value="build"> Program a game, robot, or smart device</label>
+            </fieldset>
+
+            <fieldset class="quiz-question">
+              <legend>3. Which skill would you most like to use every day?</legend>
+              <label class="quiz-option"><input type="radio" name="skill" value="design" required> Visual design and attention to user experience</label>
+              <label class="quiz-option"><input type="radio" name="skill" value="engineering"> Careful coding, debugging, and system design</label>
+              <label class="quiz-option"><input type="radio" name="skill" value="math"> Math, statistics, and analytical thinking</label>
+              <label class="quiz-option"><input type="radio" name="skill" value="hardware"> Practical experimentation with hardware and software</label>
+            </fieldset>
+
+            <fieldset class="quiz-question">
+              <legend>4. What would you like your future work to focus on?</legend>
+              <label class="quiz-option"><input type="radio" name="goal" value="products" required> Launch useful digital products across web or mobile</label>
+              <label class="quiz-option"><input type="radio" name="goal" value="infrastructure"> Keep applications, networks, or cloud platforms running</label>
+              <label class="quiz-option"><input type="radio" name="goal" value="intelligence"> Develop intelligent tools that understand data or images</label>
+              <label class="quiz-option"><input type="radio" name="goal" value="devices"> Create software for games, robots, or embedded devices</label>
+            </fieldset>
+          </div>
+
+          <button type="submit" class="btn btn-primary quiz-submit">Show My Recommended Tracks</button>
+        </form>
+
+        <div id="quiz-results" class="quiz-results hidden" aria-live="polite">
+          <h3>Your Recommended Tracks</h3>
+          <div id="quiz-recommendations" class="quiz-recommendations"></div>
+          <button id="retake-quiz-btn" type="button" class="btn btn-outline">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
     <!-- track details -->
     <section id="track-details-section" class="details-section">
       <div class="container">

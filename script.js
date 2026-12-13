@@ -483,6 +483,10 @@ const detailToolsList = document.getElementById("detail-tools-list");
 const detailRoadmapBtn = document.getElementById("detail-roadmap-btn");
 
 const skillsGrid = document.getElementById("skills-grid");
+const trackQuizForm = document.getElementById("track-quiz-form");
+const quizResults = document.getElementById("quiz-results");
+const quizRecommendations = document.getElementById("quiz-recommendations");
+const retakeQuizBtn = document.getElementById("retake-quiz-btn");
 
 const roadmapSelect = document.getElementById("roadmap-select");
 const roadmapPills = document.getElementById("roadmap-pills");
@@ -709,6 +713,92 @@ function selectTrack(trackId, targetSectionId) {
   }
 }
 
+// Each selected answer adds points to tracks that fit that preference.
+const quizAnswerScores = {
+  interest: {
+    visual: { frontend: 2, uiux: 2, mobile: 1, fullstack: 1 },
+    logic: { backend: 2, swe: 2, systems: 1, database: 1 },
+    data: { datascience: 2, aiml: 2, cv: 1, database: 1 },
+    physical: { robotics: 2, embedded: 2, gamedev: 1, networks: 1 }
+  },
+  activity: {
+    web: { frontend: 2, fullstack: 2, backend: 1, mobile: 1 },
+    secure: { cybersecurity: 3, networks: 1, swe: 1 },
+    analyze: { datascience: 2, aiml: 2, database: 1, cv: 1 },
+    build: { gamedev: 2, robotics: 2, embedded: 1, systems: 1 }
+  },
+  skill: {
+    design: { uiux: 3, frontend: 1, mobile: 1 },
+    engineering: { swe: 2, backend: 1, devops: 1, systems: 1 },
+    math: { aiml: 2, datascience: 2, cv: 1, robotics: 1 },
+    hardware: { embedded: 2, networks: 1, robotics: 1, systems: 1 }
+  },
+  goal: {
+    products: { fullstack: 2, frontend: 1, mobile: 2, swe: 1 },
+    infrastructure: { cloud: 2, devops: 2, backend: 1, networks: 1, database: 1 },
+    intelligence: { aiml: 2, cv: 2, datascience: 1 },
+    devices: { robotics: 2, gamedev: 2, embedded: 2, systems: 1 }
+  }
+};
+
+function showQuizRecommendations(event) {
+  event.preventDefault();
+
+  const answers = new FormData(trackQuizForm);
+  const scores = {};
+
+  answers.forEach(function (answer, question) {
+    const trackScores = quizAnswerScores[question][answer];
+    Object.keys(trackScores).forEach(function (trackId) {
+      scores[trackId] = (scores[trackId] || 0) + trackScores[trackId];
+    });
+  });
+
+  const recommendedTracks = tracksData
+    .filter(function (track) {
+      return scores[track.id] > 0;
+    })
+    .sort(function (first, second) {
+      return scores[second.id] - scores[first.id];
+    })
+    .slice(0, 3);
+
+  quizRecommendations.innerHTML = "";
+  recommendedTracks.forEach(function (track) {
+    const card = document.createElement("article");
+    card.className = "quiz-recommendation";
+
+    const title = document.createElement("h4");
+    title.textContent = track.name;
+
+    const description = document.createElement("p");
+    description.textContent = track.shortDesc;
+
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className = "btn btn-primary";
+    detailsButton.textContent = "Explore Track Details";
+    detailsButton.addEventListener("click", function () {
+      selectTrack(track.id, "track-details-section");
+    });
+
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(detailsButton);
+    quizRecommendations.appendChild(card);
+  });
+
+  trackQuizForm.classList.add("hidden");
+  quizResults.classList.remove("hidden");
+}
+
+function resetTrackQuiz() {
+  trackQuizForm.reset();
+  quizResults.classList.add("hidden");
+  trackQuizForm.classList.remove("hidden");
+  trackQuizForm.querySelector("input").focus();
+}
+
 // =========================================
 // 9. SEARCH / FILTER TRACKS BY NAME
 // =========================================
@@ -819,6 +909,9 @@ function setupEventListeners() {
   detailRoadmapBtn.addEventListener("click", function () {
     selectTrack(selectedTrackId, "roadmaps");
   });
+
+  trackQuizForm.addEventListener("submit", showQuizRecommendations);
+  retakeQuizBtn.addEventListener("click", resetTrackQuiz);
 }
 
 // =========================================
