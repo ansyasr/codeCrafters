@@ -1,10 +1,10 @@
-// =========================================
-// 1. EDUCATIONAL DATA: 18 COMPUTER SCIENCE TRACKS
-// =========================================
+
+// educational data ----------------------------
+
 const tracksData = [
   {
     id: "frontend",
-    code: "A",
+    code: "1",
     category: "Core Track",
     name: "Front-End Development",
     shortDesc: "Build the visual, interactive parts of websites that users see and click.",
@@ -26,7 +26,7 @@ const tracksData = [
   },
   {
     id: "backend",
-    code: "B",                             
+    code: "2",                             
     category: "Core Track",
     name: "Back-End Development",
     shortDesc: "Power the server logic, databases, and APIs behind websites and apps.",
@@ -48,7 +48,7 @@ const tracksData = [
   },
   {
     id: "fullstack",
-    code: "C",
+    code: "3",
     category: "Core Track",
     name: "Full-Stack Development",
     shortDesc: "Combine front-end interfaces and back-end server systems into complete web apps.",
@@ -70,7 +70,7 @@ const tracksData = [
   },
   {
     id: "mobile",
-    code: "D",
+    code: "4",
     category: "Core Track",
     name: "Mobile App Development",
     shortDesc: "Create native and cross-platform applications for Android and iOS devices.",
@@ -92,7 +92,7 @@ const tracksData = [
   },
   {
     id: "swe",
-    code: "E",
+    code: "5",
     category: "Core Track",
     name: "Software Engineering",
     shortDesc: "Design, test, and maintain reliable large-scale software systems in teams.",
@@ -114,7 +114,7 @@ const tracksData = [
   },
   {
     id: "datascience",
-    code: "F",
+    code: "6",
     category: "Core Track",
     name: "Data Science",
     shortDesc: "Analyze raw data to uncover patterns, build visualizations, and guide decisions.",
@@ -136,7 +136,7 @@ const tracksData = [
   },
   {
     id: "aiml",
-    code: "G",
+    code: "7",
     category: "Core Track",
     name: "Artificial Intelligence & Machine Learning",
     shortDesc: "Teach computers to recognize patterns and make predictions from data.",
@@ -158,7 +158,7 @@ const tracksData = [
   },
   {
     id: "cybersecurity",
-    code: "H",
+    code: "8",
     category: "Core Track",
     name: "Cybersecurity",
     shortDesc: "Protect computers, networks, and software from unauthorized access and attacks.",
@@ -180,7 +180,7 @@ const tracksData = [
   },
   {
     id: "networks",
-    code: "I",
+    code: "9",
     category: "Core Track",
     name: "Computer Networks",
     shortDesc: "Design, configure, and maintain the communication infrastructure connecting devices.",
@@ -202,7 +202,7 @@ const tracksData = [
   },
   {
     id: "cloud",
-    code: "J",
+    code: "10",
     category: "Core Track",
     name: "Cloud Computing",
     shortDesc: "Deploy, scale, and manage applications on remote cloud servers instead of local hardware.",
@@ -224,7 +224,7 @@ const tracksData = [
   },
   {
     id: "database",
-    code: "K",
+    code: "11",
     category: "Core Track",
     name: "Database Administration",
     shortDesc: "Organize, optimize, back up, and protect critical organizational data systems.",
@@ -246,7 +246,7 @@ const tracksData = [
   },
   {
     id: "uiux",
-    code: "L",
+    code: "12",
     category: "Core Track",
     name: "UI/UX Design",
     shortDesc: "Design intuitive, accessible, and visually clear digital product experiences.",
@@ -266,9 +266,12 @@ const tracksData = [
       { stage: "Stage 6: Intermediate Development — Design Systems & Developer Handoff", detail: "Create reusable component libraries and prepare clear specifications for front-end developers." }
     ]
   },
+
+
+  
   {
     id: "gamedev",
-    code: "M",
+    code: "13",
     category: "Advanced & Specialized Track",
     name: "Game Development",
     shortDesc: "Build interactive 2D and 3D video games combining code, physics, art, and sound.",
@@ -290,7 +293,7 @@ const tracksData = [
   },
   {
     id: "embedded",
-    code: "N",
+    code: "14",
     category: "Advanced & Specialized Track",
     name: "Embedded Systems & IoT",
     shortDesc: "Program microcontrollers and smart hardware devices that interact with the physical world.",
@@ -312,7 +315,7 @@ const tracksData = [
   },
   {
     id: "devops",
-    code: "O",
+    code: "15",
     category: "Advanced & Specialized Track",
     name: "DevOps Engineering",
     shortDesc: "Automate software testing, deployment, and infrastructure reliability.",
@@ -334,7 +337,7 @@ const tracksData = [
   },
   {
     id: "systems",
-    code: "P",
+    code: "16",
     category: "Advanced & Specialized Track",
     name: "Systems Programming",
     shortDesc: "Build high-performance, low-level software close to the operating system and hardware.",
@@ -356,7 +359,7 @@ const tracksData = [
   },
   {
     id: "robotics",
-    code: "Q",
+    code: "17",
     category: "Advanced & Specialized Track",
     name: "Robotics",
     shortDesc: "Combine software, sensors, and mechanics to build autonomous moving machines.",
@@ -378,7 +381,7 @@ const tracksData = [
   },
   {
     id: "cv",
-    code: "R",
+    code: "18",
     category: "Advanced & Specialized Track",
     name: "Computer Vision",
     shortDesc: "Enable computers to interpret and understand images and live video streams.",
@@ -400,9 +403,7 @@ const tracksData = [
   }
 ];
 
-// =========================================
-// 2. EDUCATIONAL DATA: 10 FOUNDATIONAL SKILLS
-// =========================================
+// skills ----------------------------
 const skillsData = [
   {
     name: "Programming Fundamentals",
@@ -456,9 +457,9 @@ const skillsData = [
   }
 ];
 
-// =========================================
-// 3. GLOBAL STATE & DOM ELEMENT REFERENCES
-// =========================================
+
+// global state & DOM references ----------------------------
+
 let selectedTrackId = "frontend";
 
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -495,9 +496,9 @@ const roadmapTrackTitle = document.getElementById("roadmap-track-title");
 const roadmapTrackSubtitle = document.getElementById("roadmap-track-subtitle");
 const roadmapStagesList = document.getElementById("roadmap-stages-list");
 
-// =========================================
-// 4. HELPER FUNCTION TO FIND A TRACK BY ID
-// =========================================
+
+// find track by ID ----------------------------
+
 function findTrackById(trackId) {
   for (let i = 0; i < tracksData.length; i++) {
     if (tracksData[i].id === trackId) {
@@ -507,9 +508,8 @@ function findTrackById(trackId) {
   return tracksData[0];
 }
 
-// =========================================
-// 5. RENDER TRACK CARDS DYNAMICALLY
-// =========================================
+// create track card element ----------------------------
+
 function createTrackCardElement(track) {
   const card = document.createElement("article");
   card.className = "track-card";
@@ -518,7 +518,7 @@ function createTrackCardElement(track) {
     card.classList.add("selected-card");
   }
 
-  // Build skills text separated by commas
+  // create track card content ----------------------------
   const skillsText = track.mainSkills.join(", ");
 
   card.innerHTML =
@@ -536,21 +536,21 @@ function createTrackCardElement(track) {
       '<button type="button" class="btn btn-primary roadmap-action-btn">View Roadmap</button>' +
     "</div>";
 
-  // Clicking the card or "Track Details" opens the details section
+  // "Track Details" opens the details section ----------------------------
   const detailsBtn = card.querySelector(".details-action-btn");
   detailsBtn.addEventListener("click", function (event) {
     event.stopPropagation();
     selectTrack(track.id, "track-details-section");
   });
 
-  // Clicking "View Roadmap" opens the roadmap for this track
+  // "View Roadmap" opens the roadmap -----------------------------
   const roadmapBtn = card.querySelector(".roadmap-action-btn");
   roadmapBtn.addEventListener("click", function (event) {
     event.stopPropagation();
     selectTrack(track.id, "roadmaps");
   });
 
-  // Clicking anywhere else on the card shows its details
+  // "click a track card" opens the details section -----------------------------
   card.addEventListener("click", function () {
     selectTrack(track.id, "track-details-section");
   });
@@ -558,6 +558,7 @@ function createTrackCardElement(track) {
   return card;
 }
 
+// function to render track cards ----------------------------
 function renderTrackCards(tracksList) {
   coreTracksGrid.innerHTML = "";
   advancedTracksGrid.innerHTML = "";
@@ -598,9 +599,9 @@ function renderTrackCards(tracksList) {
   }
 }
 
-// =========================================
-// 6. SHOW SELECTED TRACK DETAILS
-// =========================================
+
+// track details section ----------------------------
+
 function renderTrackDetails(trackId) {
   const track = findTrackById(trackId);
 
@@ -611,7 +612,7 @@ function renderTrackDetails(trackId) {
   detailDailyWork.textContent = track.dailyWork;
   detailWhereUsed.textContent = track.whereUsed;
 
-  // Populate required skills list
+  // Required Technical Skills
   detailSkillsList.innerHTML = "";
   track.mainSkills.forEach(function (skill) {
     const listItem = document.createElement("li");
@@ -619,7 +620,7 @@ function renderTrackDetails(trackId) {
     detailSkillsList.appendChild(listItem);
   });
 
-  // Populate recommended tools tags
+  // recommended tools tags
   detailToolsList.innerHTML = "";
   track.tools.forEach(function (tool) {
     const tag = document.createElement("span");
@@ -629,15 +630,15 @@ function renderTrackDetails(trackId) {
   });
 }
 
-// =========================================
-// 7. RENDER LEARNING ROADMAP & SELECTORS
-// =========================================
+
+// select track in roadmap section ----------------------------
+
 function populateRoadmapControls() {
   roadmapSelect.innerHTML = "";
   roadmapPills.innerHTML = "";
 
   tracksData.forEach(function (track) {
-    // Add option to dropdown menu
+    // "Choose a Track" Add option to dropdown menu
     const option = document.createElement("option");
     option.value = track.id;
     option.textContent = track.code + ". " + track.name;
@@ -692,9 +693,8 @@ function renderRoadmap(trackId) {
   });
 }
 
-// =========================================
-// 8. SELECT TRACK & SYNCHRONIZE SECTIONS
-// =========================================
+// selecting and synchronizing sections ----------------------------
+
 function selectTrack(trackId, targetSectionId) {
   selectedTrackId = trackId;
 
@@ -714,7 +714,7 @@ function selectTrack(trackId, targetSectionId) {
   }
 }
 
-// Each selected answer adds points to tracks that fit that preference.
+// // quiz scoring system
 const quizAnswerScores = {
   interest: {
     visual: { frontend: 2, uiux: 2, mobile: 1, fullstack: 1 },
@@ -742,6 +742,7 @@ const quizAnswerScores = {
   }
 };
 
+// show quiz recommendations 
 function showQuizRecommendations(event) {
   event.preventDefault();
 
@@ -793,6 +794,7 @@ function showQuizRecommendations(event) {
   quizResults.classList.remove("hidden");
 }
 
+// reset quiz form
 function resetTrackQuiz() {
   trackQuizForm.reset();
   quizResults.classList.add("hidden");
@@ -800,9 +802,9 @@ function resetTrackQuiz() {
   trackQuizForm.querySelector("input").focus();
 }
 
-// =========================================
-// 9. SEARCH / FILTER TRACKS BY NAME
-// =========================================
+
+// search tracks by name (advanced)----------------------------
+
 function filterTracks() {
   // Normalize the query so searches are case-insensitive and ignore extra spaces.
   const query = trackSearchInput.value.toLowerCase().trim().replace(/\s+/g, " ");
@@ -849,9 +851,7 @@ function updateSearchResultsCount(count) {
   }
 }
 
-// =========================================
-// 10. RENDER ESSENTIAL SKILLS SECTION
-// =========================================
+// skills section ----------------------------
 function renderSkills() {
   skillsGrid.innerHTML = "";
 
@@ -868,11 +868,11 @@ function renderSkills() {
   });
 }
 
-// =========================================
-// 11. MOBILE NAVIGATION & EVENT LISTENERS
-// =========================================
+
+//  mobile navigation & search input event listeners ----------------------------
+
 function setupEventListeners() {
-  // Reveal the back-to-top control after the visitor scrolls down the page.
+  // Keep the Back to Top control available after the visitor scrolls down.
   function updateBackToTopVisibility() {
     const isVisible = window.scrollY > 450;
     backToTopBtn.classList.toggle("is-visible", isVisible);
@@ -887,7 +887,7 @@ function setupEventListeners() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // Toggle mobile menu open/closed
+  //  mobile menu button open/closed
   mobileMenuBtn.addEventListener("click", function () {
     if (mainNav.classList.contains("nav-open")) {
       mainNav.classList.remove("nav-open");
@@ -896,7 +896,7 @@ function setupEventListeners() {
     }
   });
 
-  // Close mobile menu when a link is clicked
+  // close mobile menu when a link is clicked
   const navLinks = document.querySelectorAll(".nav-link");
   navLinks.forEach(function (link) {
     link.addEventListener("click", function () {
@@ -904,24 +904,24 @@ function setupEventListeners() {
     });
   });
 
-  // Live search input listener
+  // Live search input 
   trackSearchInput.addEventListener("input", function () {
     filterTracks();
   });
 
-  // Clear search button listener
+  // clear search button 
   clearSearchBtn.addEventListener("click", function () {
     trackSearchInput.value = "";
     filterTracks();
     trackSearchInput.focus();
   });
 
-  // Roadmap dropdown change listener
+  // roadmap change 
   roadmapSelect.addEventListener("change", function () {
     selectTrack(roadmapSelect.value, null);
   });
 
-  // Button inside Track Detailso that scrlls to the Roadmap section
+  // button inside Track Details that scrolls to the Roadmap section
   detailRoadmapBtn.addEventListener("click", function () {
     selectTrack(selectedTrackId, "roadmaps");
   });
@@ -930,9 +930,8 @@ function setupEventListeners() {
   retakeQuizBtn.addEventListener("click", resetTrackQuiz);
 }
 
-// =========================================
-// 12. INITIALIZE WEBSITE ON PAGE LOAD
-// =========================================
+
+// Initialize the website --------------
 function initWebsite() {
   renderTrackCards(tracksData);
   renderSkills();
