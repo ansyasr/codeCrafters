@@ -487,6 +487,7 @@ const trackQuizForm = document.getElementById("track-quiz-form");
 const quizResults = document.getElementById("quiz-results");
 const quizRecommendations = document.getElementById("quiz-recommendations");
 const retakeQuizBtn = document.getElementById("retake-quiz-btn");
+const backToTopBtn = document.getElementById("back-to-top");
 
 const roadmapSelect = document.getElementById("roadmap-select");
 const roadmapPills = document.getElementById("roadmap-pills");
@@ -871,6 +872,21 @@ function renderSkills() {
 // 11. MOBILE NAVIGATION & EVENT LISTENERS
 // =========================================
 function setupEventListeners() {
+  // Reveal the back-to-top control after the visitor scrolls down the page.
+  function updateBackToTopVisibility() {
+    const isVisible = window.scrollY > 450;
+    backToTopBtn.classList.toggle("is-visible", isVisible);
+    backToTopBtn.setAttribute("aria-hidden", String(!isVisible));
+    backToTopBtn.tabIndex = isVisible ? 0 : -1;
+  }
+
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
+
+  backToTopBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   // Toggle mobile menu open/closed
   mobileMenuBtn.addEventListener("click", function () {
     if (mainNav.classList.contains("nav-open")) {
